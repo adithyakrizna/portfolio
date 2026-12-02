@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithyakrishna S &mdash; DevOps &amp; ECE Portfolio | Quick Connect</title>
+  <meta name="description" content="Interactive Bento portfolio of Adithyakrishna S — Aspiring DevOps Engineer &amp; Electrical and Computer Engineering Graduate. Connect easily via Email, Phone, LinkedIn, or vCard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Quick Skippable Boot Overlay -->
+  <div id="boot-overlay" class="boot-overlay" role="status" aria-live="polite">
+    <div class="boot-box">
+      <div class="boot-header">
+        <span class="b-dot red"></span>
+        <span class="b-dot amber"></span>
+        <span class="b-dot green"></span>
+        <span class="boot-title">adithya-connect // init.sh</span>
+      </div>
+      <div id="boot-lines" class="boot-lines"></div>
+      <button id="skip-boot" class="boot-skip" type="button">Skip Intro [ESC]</button>
+    </div>
+  </div>
+
+  <!-- Ambient Aurora Backdrop + Interactive Topology Mesh -->
+  <canvas id="mesh-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Clean Top Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ADITHYAKRISHNA S</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#ask-shell" class="nav-link">Ask Shell</a>
+        <a href="#fit-matcher" class="nav-link">Role Fit</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#indonav" class="nav-link">INDONAV</a>
+        <a href="#journey" class="nav-link">Experience</a>
+        <a href="#catch-me" class="nav-link">Catch Me</a>
+      </nav>
+
+      <div class="topbar-right">
+        <span id="ist-pill" class="ist-pill" title="Current local time in Kottayam, Kerala">
+          <span class="live-ping"></span>
+          <span id="ist-time">Kottayam &middot; --:-- IST</span>
+        </span>
+        <div class="theme-swatches" role="group" aria-label="Color theme switcher">
+          <button class="swatch-btn active" type="button" data-theme-pick="aurora" title="Aurora Indigo" aria-label="Aurora Indigo theme"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="cyber" title="Cyber Cyan" aria-label="Cyber Cyan theme"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="volt" title="Volt Lime" aria-label="Volt Lime theme"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="pearl" title="Pearl Light" aria-label="Pearl Light theme"></button>
+        </div>
+        <a href="#ask-shell" id="top-shell-jump" class="btn btn-glass btn-sm" title="Ask questions in the interactive shell (`)">&gt;_ Shell</a>
+        <button id="open-ping-modal" class="btn btn-coral btn-sm" type="button">Quick Ping</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- MINIMAL FIRST SCREEN (ABOVE THE FOLD) -->
+    <section class="hero-minimal">
+      <div class="container hero-minimal-inner">
+        <span class="pill pill-mint minimal-pill">
+          <span class="live-ping"></span>
+          Kottayam, Kerala &middot; Available for DevOps Roles
+        </span>
+
+        <h1 class="minimal-title">
+          <span class="grad-text">ADITHYAKRISHNA S</span>
+        </h1>
+
+        <div class="role-rotator minimal-rotator" aria-live="polite">
+          <span class="prompt-chevron">&gt;</span>
+          <span id="typed-role" class="typed-role">Aspiring DevOps Engineer</span>
+          <span class="cursor-blink" aria-hidden="true">_</span>
+        </div>
+
+        <p class="minimal-tagline">
+          Electrical &amp; Computer Engineering Graduate (2026) &middot; Cloud, Linux &amp; CI/CD
+        </p>
+
+        <div class="minimal-cta">
+          <a href="#overview" class="btn btn-primary">Explore Portfolio</a>
+          <button id="download-vcf-btn" class="btn btn-glass" type="button">Save Contact (.vcf)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW BENTO (REVEALED ON SCROLL) -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="bento-hero">
+          <!-- Professional Summary Tile -->
+          <div class="glass-card spotlight hero-main reveal">
+            <div class="badge-row">
+              <span class="pill pill-mint">DevOps Trainee @ Zoople</span>
+              <span class="pill pill-indigo">B.Tech ECE (2026) &middot; CGPA 8.0</span>
+            </div>
+
+            <h2>Engineering Summary</h2>
+            <p class="summary">
+              I combine an Electrical &amp; Computer Engineering foundation with hands-on training in <strong>DevOps principles</strong>, <strong>Linux administration</strong>, <strong>AWS cloud infrastructure</strong>, <strong>Bash scripting</strong>, and <strong>Git workflows</strong> (GitFlow, trunk-based development, CI basics) to help teams ship reliable systems.
+            </p>
+
+            <!-- Instant Catch-Me Action Row -->
+            <div class="catch-strip">
+              <a href="mailto:adithyakrishnas2004@gmail.com" class="btn btn-primary btn-sm">Email Me</a>
+              <a href="tel:+919188286027" class="btn btn-glass btn-sm">Call +91 9188286027</a>
+              <a href="https://linkedin.com/in/adithyakrishna-s-" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Interactive 3-Layer Stack Switcher Tile -->
+          <div class="glass-card spotlight hero-layers reveal">
+            <div class="card-head">
+              <span class="mono-tag">INTERACTIVE PROFILE LAYERS</span>
+              <span class="mono-tag mint">CLICK TO INSPECT</span>
+            </div>
+
+            <div class="layer-tabs" role="tablist">
+              <button class="layer-btn active" type="button" data-layer="devops" role="tab" aria-selected="true">01. DevOps &amp; Cloud</button>
+              <button class="layer-btn" type="button" data-layer="linux" role="tab" aria-selected="false">02. Linux &amp; Git</button>
+              <button class="layer-btn" type="button" data-layer="ece" role="tab" aria-selected="false">03. ECE &amp; Leadership</button>
+            </div>
+
+            <div id="layer-display" class="layer-display">
+              <span class="layer-kicker">Currently Training @ Zoople Technologies</span>
+              <h3>Cloud &amp; Delivery Foundations</h3>
+              <p>Hands-on cloud provisioning across <strong>AWS (EC2, IAM, S3, VPC)</strong> with foundational exposure to Azure &amp; GCP, covering IaaS, PaaS, SaaS, virtualization, and CI/CD basics.</p>
+              <div class="chip-wrap">
+                <span>AWS EC2/IAM/S3/VPC</span>
+                <span>IaaS / PaaS / SaaS</span>
+                <span>Virtualization</span>
+                <span>CI/CD Basics</span>
+              </div>
+            </div>
+
+            <div class="wave-strip">
+              <span class="mono-tag">LIVE SIGNAL</span>
+              <canvas id="hero-wave" width="320" height="44" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED CI/CD PIPELINE SIMULATOR -->
+    <section id="pipeline-flow" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Animated DevOps Workflow</span>
+            <h2>Interactive Career CI/CD Pipeline</h2>
+            <p>Click <strong>Run Pipeline</strong> to watch live stage-by-stage deployment animations or click any stage to inspect it.</p>
+          </div>
+          <div class="pipe-btns">
+            <button id="run-pipe-btn" class="btn btn-primary btn-sm" type="button">Run Pipeline</button>
+            <button id="reset-pipe-btn" class="btn btn-glass btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="glass-card spotlight pipe-board reveal">
+          <div class="pipe-stages">
+            <button class="p-node active" type="button" data-pstage="0">
+              <div class="p-node-top"><span>01</span><span class="p-state" id="pstate-0">READY</span></div>
+              <strong>Source &amp; Git</strong>
+              <small>GitFlow &middot; Trunk-Based</small>
+            </button>
+            <div class="p-conn" aria-hidden="true"><span class="p-beam"></span></div>
+            <button class="p-node" type="button" data-pstage="1">
+              <div class="p-node-top"><span>02</span><span class="p-state" id="pstate-1">READY</span></div>
+              <strong>Linux &amp; Bash</strong>
+              <small>Ubuntu &middot; CentOS &middot; Cron</small>
+            </button>
+            <div class="p-conn" aria-hidden="true"><span class="p-beam"></span></div>
+            <button class="p-node" type="button" data-pstage="2">
+              <div class="p-node-top"><span>03</span><span class="p-state" id="pstate-2">READY</span></div>
+              <strong>Code &amp; Data</strong>
+              <small>Python &middot; MySQL &middot; Logs</small>
+            </button>
+            <div class="p-conn" aria-hidden="true"><span class="p-beam"></span></div>
+            <button class="p-node" type="button" data-pstage="3">
+              <div class="p-node-top"><span>04</span><span class="p-state" id="pstate-3">READY</span></div>
+              <strong>AWS Cloud</strong>
+              <small>EC2 &middot; IAM &middot; S3 &middot; VPC</small>
+            </button>
+            <div class="p-conn" aria-hidden="true"><span class="p-beam"></span></div>
+            <button class="p-node" type="button" data-pstage="4">
+              <div class="p-node-top"><span>05</span><span class="p-state" id="pstate-4">READY</span></div>
+              <strong>CI &amp; Deploy</strong>
+              <small>GH Actions &middot; GitLab CI</small>
+            </button>
+          </div>
+
+          <div class="pipe-console">
+            <div class="pipe-console-head">
+              <span id="pipe-stage-title">Stage 01 &middot; Source &amp; Git Workflows</span>
+              <span id="pipe-timer" class="mono-tag mint">0.0s</span>
+            </div>
+            <pre id="pipe-log" class="pipe-log">[pipeline] Ready. Click "Run Pipeline" to start animated build simulation.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ASK-ABOUT-ME SHELL -->
+    <section id="ask-shell" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Interactive Q&amp;A Terminal</span>
+            <h2>Ask the Shell Anything About Me</h2>
+            <p>Type a DevOps command (<code>whoami</code>, <code>skills</code>, <code>git</code>) or ask a natural question (e.g. <em>"tell me about indonav"</em>, <em>"how can I contact him?"</em>, <em>"what internships?"</em>).</p>
+          </div>
+        </div>
+
+        <div class="shell-card glass-card reveal" aria-label="Interactive Ask About Adithyakrishna Shell">
+          <div class="shell-topbar">
+            <div class="shell-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="shell-title">adithya@kottayam-node: ~/ask-about-me</span>
+            <button id="shell-clear" class="shell-mini-btn" type="button">clear</button>
+          </div>
+
+          <div id="shell-output" class="shell-output" tabindex="0" aria-live="polite">
+            <div class="sh-muted">Welcome to Adithya's Interactive Bio Shell. Press <span class="sh-hi">`</span> anywhere to jump here.</div>
+            <div class="sh-muted">Try typing <span class="sh-hi">help</span> or click any quick prompt below.</div>
+            <div class="sh-entry">
+              <div class="sh-cmd"><span class="sh-user">visitor@connect</span>:<span class="sh-path">~</span>$ who is adithya?</div>
+              <div class="sh-ans">Adithyakrishna S &mdash; Aspiring DevOps Engineer &amp; B.Tech ECE Graduate (2026, CGPA 8.0) from Kottayam, Kerala. Currently a DevOps Engineering Trainee at Zoople Technologies Pvt Ltd.</div>
+            </div>
+          </div>
+
+          <form id="ask-shell-form" class="shell-form" autocomplete="off">
+            <label for="ask-shell-input" class="sr-only">Ask a question or enter a command</label>
+            <span class="shell-prompt"><span class="sh-user">visitor@connect</span>:<span class="sh-path">~</span>$</span>
+            <input id="ask-shell-input" type="text" placeholder="Ask: 'who is he?', 'skills', 'indonav', 'certs', 'contact'..." spellcheck="false" />
+            <button class="btn btn-mint btn-sm" type="submit">Run</button>
+          </form>
+
+          <div class="shell-chips" aria-label="Sample questions and commands">
+            <button class="sh-chip" type="button" data-q="help">help</button>
+            <button class="sh-chip" type="button" data-q="what skills does he have?">AWS &amp; Linux?</button>
+            <button class="sh-chip" type="button" data-q="tell me about indonav">INDONAV Project</button>
+            <button class="sh-chip" type="button" data-q="what internships and training?">Internships</button>
+            <button class="sh-chip" type="button" data-q="education and certifications">Education &amp; Certs</button>
+            <button class="sh-chip" type="button" data-q="leadership and languages">Leadership</button>
+            <button class="sh-chip" type="button" data-q="how can i catch him?">Catch / Contact</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIQUE INTERACTION 1: RECRUITER ROLE-FIT MATCHER -->
+    <section id="fit-matcher" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Instant Recruiter Check</span>
+            <h2>Hiring for a Specific Role? See How I Fit</h2>
+            <p>Select a role focus below to immediately view my matching skills, hands-on background, and a one-click tailored email opener.</p>
+          </div>
+        </div>
+
+        <div class="matcher-card glass-card spotlight reveal">
+          <div class="matcher-pills" role="tablist" aria-label="Role fit selector">
+            <button class="match-btn active" type="button" data-role="devops" role="tab" aria-selected="true">DevOps Trainee / Junior</button>
+            <button class="match-btn" type="button" data-role="linux" role="tab" aria-selected="false">Linux &amp; Cloud Ops</button>
+            <button class="match-btn" type="button" data-role="git" role="tab" aria-selected="false">Git &amp; CI Collaborator</button>
+            <button class="match-btn" type="button" data-role="ece" role="tab" aria-selected="false">ECE &amp; Systems Graduate</button>
+          </div>
+
+          <div class="matcher-body">
+            <div class="matcher-left">
+              <span id="fit-tag" class="pill pill-mint">Best Match &middot; Current Training</span>
+              <h3 id="fit-title">DevOps Engineering Trainee Profile</h3>
+              <ul id="fit-points" class="fit-list">
+                <li>Training at <strong>Zoople Technologies Pvt Ltd</strong> across DevOps lifecycle, delivery pipelines, and cloud provisioning.</li>
+                <li>Working with <strong>AWS (EC2, IAM, S3, VPC)</strong>, Linux administration, Bash automation, and foundational GitHub Actions / GitLab CI.</li>
+                <li>Strong communication, time management, and problem-solving skills ready for collaborative engineering teams.</li>
+              </ul>
+            </div>
+            <div class="matcher-right">
+              <div class="fit-cta-box">
+                <span class="mono-tag">QUICK ACTION</span>
+                <p>Interested in discussing this role?</p>
+                <a id="fit-email-link" href="mailto:adithyakrishnas2004@gmail.com?subject=DevOps%20Trainee%20/%20Junior%20Opportunity" class="btn btn-primary full">Email About This Role</a>
+                <button id="copy-pitch-btn" class="btn btn-glass full" type="button">Copy 1-Line Summary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION WITH INTERACTIVE FILTER + SEARCH HIGHLIGHT -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Capabilities</span>
+            <h2>Skills, Tools &amp; Core Strengths</h2>
+            <p>Search or filter my stack across DevOps, Linux, Version Control, Programming, and Leadership.</p>
+          </div>
+          <div class="skill-search-wrap">
+            <label for="skill-search" class="sr-only">Search skills</label>
+            <input id="skill-search" type="search" placeholder="Filter skills (e.g. AWS, Bash, Git, Python)..." />
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist">
+          <button class="f-pill active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="f-pill" type="button" data-filter="cloud" role="tab" aria-selected="false">DevOps &amp; Cloud</button>
+          <button class="f-pill" type="button" data-filter="linux" role="tab" aria-selected="false">Linux &amp; Scripting</button>
+          <button class="f-pill" type="button" data-filter="git" role="tab" aria-selected="false">Git &amp; CI</button>
+          <button class="f-pill" type="button" data-filter="prog" role="tab" aria-selected="false">Code, DB &amp; CAD</button>
+          <button class="f-pill" type="button" data-filter="soft" role="tab" aria-selected="false">Non-Technical</button>
+        </div>
+
+        <div id="skills-bento" class="skills-bento reveal">
+          <article class="glass-card spotlight skill-tile" data-cat="cloud">
+            <span class="tile-badge">Cloud &amp; DevOps</span>
+            <h3>AWS &amp; Cloud Computing</h3>
+            <p>DevOps Lifecycle, CI/CD Basics, Cloud Computing (IaaS, PaaS, SaaS), Virtualization, Cloud Deployment Models.</p>
+            <div class="chip-wrap">
+              <span>AWS EC2</span><span>IAM</span><span>S3</span><span>VPC</span><span>Azure &amp; GCP (Basics)</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight skill-tile" data-cat="linux">
+            <span class="tile-badge mint">Linux &amp; OS</span>
+            <h3>Linux System Administration</h3>
+            <p>Ubuntu &amp; CentOS file system, user/group &amp; permission management, process &amp; system monitoring, networking.</p>
+            <div class="chip-wrap">
+              <span>Ubuntu</span><span>CentOS</span><span>SSH</span><span>Permissions</span><span>Networking</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight skill-tile" data-cat="linux">
+            <span class="tile-badge mint">Automation</span>
+            <h3>Scripting, Cron &amp; Diagnostics</h3>
+            <p>Automating recurring system tasks with Bash shell scripting, cron job scheduling, and log troubleshooting.</p>
+            <div class="chip-wrap">
+              <span>Shell Scripting</span><span>Cron Jobs</span><span>Log Troubleshooting</span><span>Monitoring</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight skill-tile" data-cat="git">
+            <span class="tile-badge coral">SCM &amp; CI</span>
+            <h3>Git Workflows &amp; CI Intro</h3>
+            <p>Branching, merging, rebasing, GitFlow, and trunk-based development across GitHub, GitLab, and Bitbucket.</p>
+            <div class="chip-wrap">
+              <span>GitFlow</span><span>Trunk-Based</span><span>GitHub Actions</span><span>GitLab CI (Intro)</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight skill-tile" data-cat="prog">
+            <span class="tile-badge">Programming &amp; Engineering</span>
+            <h3>Python, MySQL &amp; AutoCAD</h3>
+            <p>Object-oriented Python programming, relational MySQL databases, AutoCAD blueprints, and Microsoft Office Suite.</p>
+            <div class="chip-wrap">
+              <span>Python</span><span>OOPS</span><span>MySQL</span><span>AutoCAD</span><span>MS Office</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight skill-tile" data-cat="soft">
+            <span class="tile-badge sky">Leadership &amp; Soft Skills</span>
+            <h3>People &amp; Execution Skills</h3>
+            <p>Proven across department leadership, techfest coordination, and collaborative engineering teams.</p>
+            <div class="chip-wrap">
+              <span>Communication</span><span>Leadership</span><span>Creative Thinking</span><span>Problem Solving</span><span>Time Management</span><span>Teamwork</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT: INDONAV -->
+    <section id="indonav" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Featured Project</span>
+            <h2>INDONAV &mdash; Hospital Indoor Navigation</h2>
+            <p>Full-stack indoor positioning and navigation application built for complex hospital environments.</p>
+          </div>
+        </div>
+
+        <div class="indonav-wrap glass-card spotlight reveal">
+          <div class="indonav-info">
+            <div class="chip-wrap">
+              <span>Android Studio</span>
+              <span>Real-Time Database</span>
+              <span>IMU</span>
+              <span>Pedestrian Dead Reckoning</span>
+              <span>Git &amp; GitHub</span>
+            </div>
+            <h3>GPS-Denied Localization &amp; Real-Time Admin Dashboard</h3>
+            <ul class="fit-list">
+              <li>Developed a full-stack indoor positioning and navigation application designed for complex hospital environments to assist visitors and personnel.</li>
+              <li>Integrated an admin dashboard using <strong>Android Studio</strong>, leveraging a <strong>real-time database</strong> for instantaneous coordinate tracking and location simulation.</li>
+              <li>Implemented hardware integration using <strong>Inertial Measurement Unit (IMU)</strong> and <strong>Pedestrian Dead Reckoning (PDR)</strong> for accurate, GPS-denied indoor localization, managing versioning and collaboration via Git and GitHub.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Coordinate Simulation Demo -->
+          <div class="indo-sim">
+            <div class="sim-top">
+              <span class="mono-tag">INTERACTIVE LOCATION SIMULATION</span>
+              <button id="auto-tour-btn" class="btn btn-mint btn-sm" type="button">Auto-Simulate Walk</button>
+            </div>
+
+            <svg class="indo-svg" viewBox="0 0 440 210" role="img" aria-label="Interactive hospital indoor coordinate simulator">
+              <rect width="440" height="210" rx="10" fill="rgba(8, 11, 24, 0.72)" />
+              <rect x="20" y="20" width="110" height="65" rx="8" class="room-tile" />
+              <text x="75" y="56" text-anchor="middle" class="room-txt">Lobby</text>
+              <rect x="165" y="20" width="110" height="65" rx="8" class="room-tile" />
+              <text x="220" y="56" text-anchor="middle" class="room-txt">Radiology</text>
+              <rect x="310" y="20" width="110" height="65" rx="8" class="room-tile" />
+              <text x="365" y="56" text-anchor="middle" class="room-txt">ICU Wing</text>
+
+              <rect x="20" y="125" width="110" height="65" rx="8" class="room-tile" />
+              <text x="75" y="162" text-anchor="middle" class="room-txt">Emergency</text>
+              <rect x="165" y="125" width="110" height="65" rx="8" class="room-tile" />
+              <text x="220" y="162" text-anchor="middle" class="room-txt">Pharmacy</text>
+              <rect x="310" y="125" width="110" height="65" rx="8" class="room-tile" />
+              <text x="365" y="162" text-anchor="middle" class="room-txt">Cardiology</text>
+
+              <line x1="25" y1="105" x2="415" y2="105" stroke="rgba(99,102,241,0.35)" stroke-width="10" stroke-linecap="round" />
+              <polyline id="indo-trail" points="75,52 75,105" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="5 4" />
+
+              <g class="indo-nodes">
+                <circle cx="75" cy="52" r="7" class="indo-node active" data-name="Lobby" data-x="75" data-y="52" />
+                <circle cx="220" cy="52" r="7" class="indo-node" data-name="Radiology" data-x="220" data-y="52" />
+                <circle cx="365" cy="52" r="7" class="indo-node" data-name="ICU Wing" data-x="365" data-y="52" />
+                <circle cx="75" cy="157" r="7" class="indo-node" data-name="Emergency" data-x="75" data-y="157" />
+                <circle cx="220" cy="157" r="7" class="indo-node" data-name="Pharmacy" data-x="220" data-y="157" />
+                <circle cx="365" cy="157" r="7" class="indo-node" data-name="Cardiology" data-x="365" data-y="157" />
+              </g>
+
+              <g id="indo-puck" transform="translate(75, 52)">
+                <circle r="12" fill="rgba(16,185,129,0.28)" />
+                <circle r="5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
+              </g>
+            </svg>
+
+            <div class="sim-bar">
+              <span>Zone: <strong id="indo-zone">Lobby</strong></span>
+              <span>Simulated Coords: <strong id="indo-coords">(75, 52)</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE, EDUCATION, CERTS & LEADERSHIP -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <span class="sec-kicker">Background &amp; Credentials</span>
+            <h2>Experience, Education &amp; Leadership</h2>
+          </div>
+          <div class="journey-tabs" role="tablist">
+            <button class="j-tab active" type="button" data-jtab="exp" role="tab" aria-selected="true">Experience &amp; Training</button>
+            <button class="j-tab" type="button" data-jtab="edu" role="tab" aria-selected="false">Education &amp; Certs</button>
+            <button class="j-tab" type="button" data-jtab="vol" role="tab" aria-selected="false">Volunteer &amp; Languages</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Experience -->
+        <div id="jpanel-exp" class="journey-grid reveal">
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">2026 &ndash; Present</span>
+            <h3>DevOps Engineering Trainee</h3>
+            <p class="j-org">Zoople Technologies Pvt Ltd</p>
+            <ul class="fit-list">
+              <li>Cloud provisioning across AWS (with foundational Azure &amp; GCP exposure) covering IaaS, PaaS, SaaS, and virtualization.</li>
+              <li>Linux administration: user/group permissions, process &amp; network monitoring, SSH, cron jobs, log troubleshooting, and Bash scripting.</li>
+              <li>Collaborative Git, GitHub, and GitLab workflows (GitFlow, trunk-based development) and foundational GitHub Actions / GitLab CI pipelines.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">Jan 2026</span>
+            <h3>Industrial Training</h3>
+            <p class="j-org">L&amp;T Switchgear Training, Coonoor</p>
+            <p class="j-desc">Developed a solid understanding of power distribution, electrical safety, and industrial automation systems, focusing on logical operation, programming, and troubleshooting of modern protection devices.</p>
+          </article>
+
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">Jun 2024</span>
+            <h3>110 kV Substation Internship</h3>
+            <p class="j-org">KSEB 110 kV Substation, Kadavanthra</p>
+            <p class="j-desc">Studied 110 kV substation operations, switchgear, busbar configurations, and transformer protection; analyzed real-time load distribution data and gained hands-on exposure to control room telemetry and emergency fallback protocols.</p>
+          </article>
+
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">May 2023</span>
+            <h3>Electrical Engineering Internship</h3>
+            <p class="j-org">Leela Electricals, Pampakuda</p>
+            <p class="j-desc">Participated in industrial electrical layouts, panel wiring design, and testing of single-phase and three-phase distribution systems, collaborating on blueprints to optimize efficiency for commercial deployments.</p>
+          </article>
+        </div>
+
+        <!-- Panel 2: Education & Certifications -->
+        <div id="jpanel-edu" class="journey-grid hidden">
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">B.Tech &middot; 2026</span>
+            <h3>Toc H Institute of Science and Technology</h3>
+            <p class="j-org">Electrical &amp; Computer Engineering</p>
+            <p class="j-desc"><strong>CGPA: 8.0</strong></p>
+          </article>
+
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">12th (2022) &amp; 10th (2020)</span>
+            <h3>SNPS, Poothotta, Ernakulam</h3>
+            <p class="j-org">CBSE Board</p>
+            <p class="j-desc">12th CBSE: <strong>75%</strong> &middot; 10th CBSE: <strong>92%</strong></p>
+          </article>
+
+          <article class="glass-card spotlight j-card j-wide">
+            <span class="j-date">Verified Certifications</span>
+            <h3>Technical &amp; Engineering Courses</h3>
+            <ul class="fit-list">
+              <li><strong>Rooftop Solar Supervisors</strong> &mdash; The Tata Power Company Ltd. (FEB-2026)</li>
+              <li><strong>Data Science Essentials: Python Powered Learning</strong> &mdash; IIIT Kottayam (JUNE-2025)</li>
+              <li><strong>Certificate Course in Database &amp; SQL</strong> &mdash; Infosys Springboard (JULY-2024)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Panel 3: Volunteer & Languages -->
+        <div id="jpanel-vol" class="journey-grid hidden">
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">Volunteer Leadership</span>
+            <h3>Campus Roles &amp; Coordination</h3>
+            <ul class="fit-list">
+              <li>Volunteered as <strong>Design Head</strong> for department magazines</li>
+              <li><strong>Event Coordinator</strong> for department techfest (<strong>Vidhyuth</strong>)</li>
+              <li><strong>Class Representative</strong> for the department</li>
+            </ul>
+          </article>
+
+          <article class="glass-card spotlight j-card">
+            <span class="j-date">Communication</span>
+            <h3>Languages Spoken</h3>
+            <div class="chip-wrap" style="margin-top: 0.75rem;">
+              <span>Malayalam</span>
+              <span>English</span>
+              <span>Tamil</span>
+              <span>Hindi</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATCH ME HUB -->
+    <section id="catch-me" class="section">
+      <div class="container">
+        <div class="catch-hub glass-card spotlight reveal">
+          <div class="catch-hub-head">
+            <span class="sec-kicker">Easy Reachability</span>
+            <h2>Catch Me in One Click</h2>
+            <p>Based in <strong>Kottayam, Kerala</strong>. Choose whichever channel is fastest for you &mdash; save my contact card directly, copy my details, or send an instant ping.</p>
+          </div>
+
+          <div class="catch-grid">
+            <div class="catch-item">
+              <span class="mono-tag">EMAIL</span>
+              <strong>adithyakrishnas2004@gmail.com</strong>
+              <div class="catch-btns">
+                <button class="btn btn-glass btn-sm copy-btn" type="button" data-copy="adithyakrishnas2004@gmail.com" data-label="Email">Copy</button>
+                <a class="btn btn-primary btn-sm" href="mailto:adithyakrishnas2004@gmail.com">Send Email</a>
+              </div>
+            </div>
+
+            <div class="catch-item">
+              <span class="mono-tag">PHONE</span>
+              <strong>+91 9188286027</strong>
+              <div class="catch-btns">
+                <button class="btn btn-glass btn-sm copy-btn" type="button" data-copy="9188286027" data-label="Phone">Copy</button>
+                <a class="btn btn-primary btn-sm" href="tel:+919188286027">Call Now</a>
+              </div>
+            </div>
+
+            <div class="catch-item">
+              <span class="mono-tag">LINKEDIN</span>
+              <strong>linkedin.com/in/adithyakrishna-s-</strong>
+              <div class="catch-btns">
+                <button class="btn btn-glass btn-sm copy-btn" type="button" data-copy="https://linkedin.com/in/adithyakrishna-s-" data-label="LinkedIn URL">Copy</button>
+                <a class="btn btn-primary btn-sm" href="https://linkedin.com/in/adithyakrishna-s-" target="_blank" rel="noopener noreferrer">Connect</a>
+              </div>
+            </div>
+
+            <div class="catch-item">
+              <span class="mono-tag">ADDRESS BOOK</span>
+              <strong>Adithyakrishna_S.vcf</strong>
+              <div class="catch-btns">
+                <button id="download-vcf-btn-2" class="btn btn-mint btn-sm" type="button">Download vCard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Adithyakrishna S &middot; Kottayam, Kerala</span>
+      <span>Pure HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Always-Accessible Floating Quick-Catch Dock -->
+  <nav class="quick-dock" aria-label="Quick Contact Dock">
+    <a href="#ask-shell" id="dock-shell-btn" class="dock-item" title="Ask the Shell (`)">&gt;_ Ask</a>
+    <a href="tel:+919188286027" class="dock-item" title="Call +91 9188286027">Call</a>
+    <button id="dock-email-copy" class="dock-item" type="button" title="Copy Email">Copy Email</button>
+    <a href="https://linkedin.com/in/adithyakrishna-s-" target="_blank" rel="noopener noreferrer" class="dock-item">LinkedIn</a>
+    <button id="dock-ping-btn" class="dock-item dock-accent" type="button">Quick Ping</button>
+  </nav>
+
+  <!-- Quick Ping Modal -->
+  <div id="ping-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ping-title">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-box glass-card">
+      <div class="modal-head">
+        <div>
+          <span class="mono-tag">INSTANT MESSAGE</span>
+          <h3 id="ping-title">Send a Quick Ping to Adithyakrishna</h3>
+        </div>
+        <button id="close-ping-modal" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="quick-topics">
+        <button class="topic-chip active" type="button" data-topic="DevOps Role Opportunity">DevOps Role</button>
+        <button class="topic-chip" type="button" data-topic="Interview Invitation">Interview Invite</button>
+        <button class="topic-chip" type="button" data-topic="Project Collaboration">Project Chat</button>
+      </div>
+
+      <form id="ping-form" class="ping-form">
+        <label for="p-name">Your Name</label>
+        <input id="p-name" type="text" required placeholder="e.g. Priya / Engineering Manager" />
+
+        <label for="p-msg">Message</label>
+        <textarea id="p-msg" rows="3" required placeholder="Hi Adithyakrishna, let's connect regarding..."></textarea>
+
+        <div class="ping-actions">
+          <button type="submit" class="btn btn-primary">Open Pre-filled Email</button>
+          <button id="modal-copy-email" type="button" class="btn btn-glass">Copy Email Instead</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
