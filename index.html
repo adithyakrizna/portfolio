@@ -7,12 +7,36 @@
   <meta name="description" content="Interactive Bento portfolio of Adithyakrishna S — Aspiring DevOps Engineer &amp; Electrical and Computer Engineering Graduate. Connect easily via Email, Phone, LinkedIn, or vCard." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Unique DevOps Telemetry Pointer & Packet Trail -->
+  <canvas id="pointer-trail-canvas" aria-hidden="true"></canvas>
+  <div id="custom-pointer" class="custom-pointer" data-mode="devops" aria-hidden="true">
+    <svg class="cp-charge-svg" viewBox="0 0 60 60">
+      <circle class="cp-charge-circle" cx="30" cy="30" r="25" />
+    </svg>
+    <div class="cp-ring">
+      <span class="cp-radar-sweep"></span>
+      <span class="cp-hex"></span>
+      <span class="cp-led"></span>
+      <span class="cp-bracket tl"></span>
+      <span class="cp-bracket tr"></span>
+      <span class="cp-bracket bl"></span>
+      <span class="cp-bracket br"></span>
+    </div>
+    <span class="cp-hud" id="cp-hud"></span>
+  </div>
+  <div id="custom-pointer-core" class="custom-pointer-core" data-mode="devops" aria-hidden="true">
+    <span class="cp-tick h"></span>
+    <span class="cp-tick v"></span>
+    <span class="cp-dot"></span>
+    <span class="cp-cli">&gt;_</span>
+  </div>
 
   <!-- Quick Skippable Boot Overlay -->
   <div id="boot-overlay" class="boot-overlay" role="status" aria-live="polite">
@@ -45,27 +69,29 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#ask-shell" class="nav-link">Ask Shell</a>
-        <a href="#fit-matcher" class="nav-link">Role Fit</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#indonav" class="nav-link">INDONAV</a>
-        <a href="#journey" class="nav-link">Experience</a>
-        <a href="#catch-me" class="nav-link">Catch Me</a>
+        <a href="#overview" class="nav-link" data-cursor="cd:/overview">Overview</a>
+        <a href="#pipeline-flow" class="nav-link" data-cursor="ci:pipeline">Pipeline</a>
+        <a href="#ask-shell" class="nav-link" data-cursor="sh:terminal">Ask Shell</a>
+        <a href="#fit-matcher" class="nav-link" data-cursor="ops:fit">Role Fit</a>
+        <a href="#skills" class="nav-link" data-cursor="env:stack">Skills</a>
+        <a href="#indonav" class="nav-link" data-cursor="app:indonav">INDONAV</a>
+        <a href="#journey" class="nav-link" data-cursor="git:log">Experience</a>
+        <a href="#catch-me" class="nav-link" data-cursor="ssh:connect">Catch Me</a>
       </nav>
 
       <div class="topbar-right">
-        <span id="ist-pill" class="ist-pill" title="Current local time in Kottayam, Kerala">
-          <span class="live-ping"></span>
-          <span id="ist-time">Kottayam &middot; --:-- IST</span>
-        </span>
-        <div class="theme-swatches" role="group" aria-label="Color theme switcher">
-          <button class="swatch-btn active" type="button" data-theme-pick="aurora" title="Aurora Indigo" aria-label="Aurora Indigo theme"></button>
-          <button class="swatch-btn" type="button" data-theme-pick="cyber" title="Cyber Cyan" aria-label="Cyber Cyan theme"></button>
-          <button class="swatch-btn" type="button" data-theme-pick="volt" title="Volt Lime" aria-label="Volt Lime theme"></button>
-          <button class="swatch-btn" type="button" data-theme-pick="pearl" title="Pearl Light" aria-label="Pearl Light theme"></button>
+        <div class="theme-swatches" role="group" aria-label="Color and background theme switcher">
+          <button class="swatch-btn active" type="button" data-theme-pick="aurora" title="Aurora Indigo" aria-label="Aurora Indigo theme" data-cursor="theme:aurora"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="cyber" title="Cyber Cyan" aria-label="Cyber Cyan theme" data-cursor="theme:cyber"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="volt" title="Volt Lime" aria-label="Volt Lime theme" data-cursor="theme:volt"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="crimson" title="Crimson Nebula" aria-label="Crimson Nebula theme" data-cursor="theme:crimson"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="matrix" title="Emerald Matrix" aria-label="Emerald Matrix theme" data-cursor="theme:matrix"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="sunset" title="Solar Sunset" aria-label="Solar Sunset theme" data-cursor="theme:sunset"></button>
+          <button class="swatch-btn" type="button" data-theme-pick="pearl" title="Pearl Light" aria-label="Pearl Light theme" data-cursor="theme:pearl"></button>
         </div>
-        <a href="#ask-shell" id="top-shell-jump" class="btn btn-glass btn-sm" title="Ask questions in the interactive shell (`)">&gt;_ Shell</a>
-        <button id="open-ping-modal" class="btn btn-coral btn-sm" type="button">Quick Ping</button>
+        <button id="open-palette-btn" class="btn btn-glass btn-sm" type="button" title="Open Command Palette (Ctrl+K)" data-cursor="cmd:k">Ctrl+K</button>
+        <a href="#ask-shell" id="top-shell-jump" class="btn btn-glass btn-sm" title="Ask questions in the interactive shell (`)" data-cursor="sh:open">&gt;_ Shell</a>
+        <button id="open-ping-modal" class="btn btn-coral btn-sm magnetic" type="button" data-cursor="net:ping">Quick Ping</button>
       </div>
     </div>
   </header>
@@ -74,28 +100,29 @@
     <!-- MINIMAL FIRST SCREEN (ABOVE THE FOLD) -->
     <section class="hero-minimal">
       <div class="container hero-minimal-inner">
-        <span class="pill pill-mint minimal-pill">
+        <span class="pill pill-mint minimal-pill hero-anim" style="--stagger: 0">
           <span class="live-ping"></span>
           Kottayam, Kerala &middot; Available for DevOps Roles
         </span>
 
-        <h1 class="minimal-title">
-          <span class="grad-text">ADITHYAKRISHNA S</span>
+        <h1 class="minimal-title hero-anim" style="--stagger: 1">
+          <span class="grad-text scramble-text" data-scramble="ADITHYAKRISHNA S">ADITHYAKRISHNA S</span>
         </h1>
 
-        <div class="role-rotator minimal-rotator" aria-live="polite">
+        <div class="role-rotator minimal-rotator hero-anim" style="--stagger: 2" aria-live="polite">
           <span class="prompt-chevron">&gt;</span>
           <span id="typed-role" class="typed-role">Aspiring DevOps Engineer</span>
           <span class="cursor-blink" aria-hidden="true">_</span>
         </div>
 
-        <p class="minimal-tagline">
+        <p class="minimal-tagline hero-anim" style="--stagger: 3">
           Electrical &amp; Computer Engineering Graduate (2026) &middot; Cloud, Linux &amp; CI/CD
         </p>
 
-        <div class="minimal-cta">
-          <a href="#overview" class="btn btn-primary">Explore Portfolio</a>
-          <button id="download-vcf-btn" class="btn btn-glass" type="button">Save Contact (.vcf)</button>
+        <div class="minimal-cta hero-anim" style="--stagger: 4">
+          <a href="#overview" class="btn btn-primary magnetic" data-cursor="EXPLORE">Explore Portfolio</a>
+          <button id="download-vcf-btn" class="btn btn-glass magnetic" type="button" data-cursor="VCARD">Save Contact (.vcf)</button>
+          <button id="hero-palette-btn" class="btn btn-glass magnetic" type="button" data-cursor="SEARCH">Quick Jump (Ctrl+K)</button>
         </div>
       </div>
     </section>
@@ -105,7 +132,7 @@
       <div class="container">
         <div class="bento-hero">
           <!-- Professional Summary Tile -->
-          <div class="glass-card spotlight hero-main reveal">
+          <div class="glass-card spotlight hero-main reveal" data-reveal="left">
             <div class="badge-row">
               <span class="pill pill-mint">DevOps Trainee @ Zoople</span>
               <span class="pill pill-indigo">B.Tech ECE (2026) &middot; CGPA 8.0</span>
@@ -113,7 +140,7 @@
 
             <h2>Engineering Summary</h2>
             <p class="summary">
-              I combine an Electrical &amp; Computer Engineering foundation with hands-on training in <strong>DevOps principles</strong>, <strong>Linux administration</strong>, <strong>AWS cloud infrastructure</strong>, <strong>Bash scripting</strong>, and <strong>Git workflows</strong> (GitFlow, trunk-based development, CI basics) to help teams ship reliable systems.
+              I combine an Electrical &amp; Computer Engineering foundation from <strong>Toc H Institute of Science and Technology</strong> (B.Tech 2026, CGPA 8.0) with hands-on training at <strong>Zoople Technologies Pvt Ltd</strong> across <strong>DevOps principles</strong>, <strong>Linux administration</strong> (Ubuntu &amp; CentOS, Bash scripting, cron jobs, SSH, log diagnostics), <strong>AWS cloud infrastructure</strong> (EC2, IAM, S3, VPC plus Azure &amp; GCP basics), and collaborative <strong>Git workflows</strong> (GitFlow, trunk-based development, GitHub Actions &amp; GitLab CI).
             </p>
 
             <!-- Instant Catch-Me Action Row -->
@@ -125,7 +152,7 @@
           </div>
 
           <!-- Interactive 3-Layer Stack Switcher Tile -->
-          <div class="glass-card spotlight hero-layers reveal">
+          <div class="glass-card spotlight hero-layers reveal" data-reveal="right">
             <div class="card-head">
               <span class="mono-tag">INTERACTIVE PROFILE LAYERS</span>
               <span class="mono-tag mint">CLICK TO INSPECT</span>
@@ -173,7 +200,7 @@
           </div>
         </div>
 
-        <div class="glass-card spotlight pipe-board reveal">
+        <div class="glass-card spotlight pipe-board reveal" data-reveal="zoom">
           <div class="pipe-stages">
             <button class="p-node active" type="button" data-pstage="0">
               <div class="p-node-top"><span>01</span><span class="p-state" id="pstate-0">READY</span></div>
@@ -214,6 +241,68 @@
             <pre id="pipe-log" class="pipe-log">[pipeline] Ready. Click "Run Pipeline" to start animated build simulation.</pre>
           </div>
         </div>
+
+        <!-- Interactive Infrastructure & Telemetry Sandbox -->
+        <div class="glass-card spotlight infra-sandbox reveal" data-reveal="blur">
+          <div class="infra-head">
+            <div>
+              <span class="mono-tag mint">INTERACTIVE CLOUD &amp; LINUX SANDBOX</span>
+              <h3>Live Infrastructure Health &amp; Chaos Check</h3>
+            </div>
+            <div class="infra-actions">
+              <button id="infra-ping-btn" class="btn btn-mint btn-sm magnetic" type="button" data-cursor="PING">Simulate Health Ping</button>
+              <button id="infra-stress-btn" class="btn btn-glass btn-sm magnetic" type="button" data-cursor="STRESS">Toggle Load Spike</button>
+            </div>
+          </div>
+
+          <div class="infra-grid stagger-grid reveal" id="infra-grid">
+            <button class="infra-node active" type="button" data-node="ec2" data-cursor="INSPECT">
+              <div class="infra-node-top">
+                <span class="infra-dot ok"></span>
+                <span class="mono-tag">AWS EC2</span>
+              </div>
+              <strong>ap-south-1 Compute</strong>
+              <div class="infra-meter"><span class="infra-bar" style="width: 34%"></span></div>
+              <small class="infra-stat">CPU 34% &middot; 18ms</small>
+            </button>
+
+            <button class="infra-node" type="button" data-node="vpc" data-cursor="INSPECT">
+              <div class="infra-node-top">
+                <span class="infra-dot ok"></span>
+                <span class="mono-tag">AWS VPC + S3</span>
+              </div>
+              <strong>Subnet &amp; Object Store</strong>
+              <div class="infra-meter"><span class="infra-bar" style="width: 22%"></span></div>
+              <small class="infra-stat">I/O 22% &middot; 12ms</small>
+            </button>
+
+            <button class="infra-node" type="button" data-node="linux" data-cursor="INSPECT">
+              <div class="infra-node-top">
+                <span class="infra-dot ok"></span>
+                <span class="mono-tag">UBUNTU / BASH</span>
+              </div>
+              <strong>Cron &amp; Log Watcher</strong>
+              <div class="infra-meter"><span class="infra-bar" style="width: 41%"></span></div>
+              <small class="infra-stat">MEM 41% &middot; 6ms</small>
+            </button>
+
+            <button class="infra-node" type="button" data-node="ci" data-cursor="INSPECT">
+              <div class="infra-node-top">
+                <span class="infra-dot ok"></span>
+                <span class="mono-tag">GITFLOW / CI</span>
+              </div>
+              <strong>Actions &amp; GitLab Runner</strong>
+              <div class="infra-meter"><span class="infra-bar" style="width: 19%"></span></div>
+              <small class="infra-stat">QUEUE 19% &middot; 24ms</small>
+            </button>
+          </div>
+
+          <div class="infra-inspector" id="infra-inspector">
+            <span class="mono-tag" id="infra-cmd-label">NODE TELEMETRY // AWS EC2</span>
+            <code id="infra-cmd-code">$ aws ec2 describe-instance-status --region ap-south-1 --output table</code>
+            <span class="infra-note" id="infra-cmd-note">Healthy instance running Ubuntu 24.04 LTS behind VPC security groups &amp; IAM role.</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -228,7 +317,7 @@
           </div>
         </div>
 
-        <div class="shell-card glass-card reveal" aria-label="Interactive Ask About Adithyakrishna Shell">
+        <div class="shell-card glass-card reveal" data-reveal="zoom" aria-label="Interactive Ask About Adithyakrishna Shell">
           <div class="shell-topbar">
             <div class="shell-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -277,7 +366,7 @@
           </div>
         </div>
 
-        <div class="matcher-card glass-card spotlight reveal">
+        <div class="matcher-card glass-card spotlight reveal" data-reveal="blur">
           <div class="matcher-pills" role="tablist" aria-label="Role fit selector">
             <button class="match-btn active" type="button" data-role="devops" role="tab" aria-selected="true">DevOps Trainee / Junior</button>
             <button class="match-btn" type="button" data-role="linux" role="tab" aria-selected="false">Linux &amp; Cloud Ops</button>
@@ -332,7 +421,20 @@
           <button class="f-pill" type="button" data-filter="soft" role="tab" aria-selected="false">Non-Technical</button>
         </div>
 
-        <div id="skills-bento" class="skills-bento reveal">
+        <!-- Interactive Skill Chip Inspector -->
+        <div id="skill-inspector" class="glass-card skill-inspector reveal">
+          <div class="skill-inspector-info">
+            <span class="mono-tag mint" id="si-kicker">CLICK ANY SKILL CHIP BELOW TO INSPECT</span>
+            <strong id="si-title">Interactive Stack Explorer</strong>
+            <code id="si-cmd">$ whoami &amp;&amp; echo "Click any pill like AWS EC2, Bash, GitFlow, or Python below"</code>
+          </div>
+          <div class="skill-inspector-actions">
+            <button id="si-copy-btn" class="btn btn-glass btn-sm" type="button" data-cursor="COPY">Copy Snippet</button>
+            <button id="si-shell-btn" class="btn btn-mint btn-sm" type="button" data-cursor="RUN">Ask Shell</button>
+          </div>
+        </div>
+
+        <div id="skills-bento" class="skills-bento stagger-grid reveal">
           <article class="glass-card spotlight skill-tile" data-cat="cloud">
             <span class="tile-badge">Cloud &amp; DevOps</span>
             <h3>AWS &amp; Cloud Computing</h3>
@@ -401,7 +503,7 @@
           </div>
         </div>
 
-        <div class="indonav-wrap glass-card spotlight reveal">
+        <div class="indonav-wrap glass-card spotlight reveal" data-reveal="zoom">
           <div class="indonav-info">
             <div class="chip-wrap">
               <span>Android Studio</span>
@@ -454,6 +556,7 @@
               </g>
 
               <g id="indo-puck" transform="translate(75, 52)">
+                <circle r="18" class="indo-radar-wave" />
                 <circle r="12" fill="rgba(16,185,129,0.28)" />
                 <circle r="5" fill="#10b981" stroke="#fff" stroke-width="1.5" />
               </g>
@@ -461,7 +564,8 @@
 
             <div class="sim-bar">
               <span>Zone: <strong id="indo-zone">Lobby</strong></span>
-              <span>Simulated Coords: <strong id="indo-coords">(75, 52)</strong></span>
+              <span>IMU Heading: <strong id="indo-heading">000&deg; N</strong></span>
+              <span>Coords: <strong id="indo-coords">(75, 52)</strong></span>
             </div>
           </div>
         </div>
@@ -484,7 +588,7 @@
         </div>
 
         <!-- Panel 1: Experience -->
-        <div id="jpanel-exp" class="journey-grid reveal">
+        <div id="jpanel-exp" class="journey-grid stagger-grid reveal">
           <article class="glass-card spotlight j-card">
             <span class="j-date">2026 &ndash; Present</span>
             <h3>DevOps Engineering Trainee</h3>
@@ -574,14 +678,14 @@
     <!-- CATCH ME HUB -->
     <section id="catch-me" class="section">
       <div class="container">
-        <div class="catch-hub glass-card spotlight reveal">
+        <div class="catch-hub glass-card spotlight reveal" data-reveal="blur">
           <div class="catch-hub-head">
             <span class="sec-kicker">Easy Reachability</span>
             <h2>Catch Me in One Click</h2>
             <p>Based in <strong>Kottayam, Kerala</strong>. Choose whichever channel is fastest for you &mdash; save my contact card directly, copy my details, or send an instant ping.</p>
           </div>
 
-          <div class="catch-grid">
+          <div class="catch-grid stagger-grid reveal">
             <div class="catch-item">
               <span class="mono-tag">EMAIL</span>
               <strong>adithyakrishnas2004@gmail.com</strong>
@@ -630,13 +734,27 @@
   </footer>
 
   <!-- Always-Accessible Floating Quick-Catch Dock -->
-  <nav class="quick-dock" aria-label="Quick Contact Dock">
-    <a href="#ask-shell" id="dock-shell-btn" class="dock-item" title="Ask the Shell (`)">&gt;_ Ask</a>
-    <a href="tel:+919188286027" class="dock-item" title="Call +91 9188286027">Call</a>
-    <button id="dock-email-copy" class="dock-item" type="button" title="Copy Email">Copy Email</button>
-    <a href="https://linkedin.com/in/adithyakrishna-s-" target="_blank" rel="noopener noreferrer" class="dock-item">LinkedIn</a>
-    <button id="dock-ping-btn" class="dock-item dock-accent" type="button">Quick Ping</button>
+  <nav class="quick-dock" id="quick-dock" aria-label="Quick Contact Dock">
+    <a href="#ask-shell" id="dock-shell-btn" class="dock-item" title="Ask the Shell (`)" data-cursor="SHELL">&gt;_ Ask</a>
+    <a href="tel:+919188286027" class="dock-item" title="Call +91 9188286027" data-cursor="CALL">Call</a>
+    <button id="dock-email-copy" class="dock-item" type="button" title="Copy Email" data-cursor="COPY">Copy Email</button>
+    <a href="https://linkedin.com/in/adithyakrishna-s-" target="_blank" rel="noopener noreferrer" class="dock-item" data-cursor="LINK">LinkedIn</a>
+    <button id="dock-palette-btn" class="dock-item" type="button" title="Command Palette (Ctrl+K)" data-cursor="CMD">⌘K</button>
+    <button id="dock-ping-btn" class="dock-item dock-accent" type="button" data-cursor="PING">Quick Ping</button>
   </nav>
+
+  <!-- Interactive Command Palette (Ctrl+K) -->
+  <div id="cmd-palette" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title">
+    <div class="modal-backdrop" data-close-palette="true"></div>
+    <div class="modal-box glass-card cmd-box">
+      <div class="cmd-head">
+        <span class="mono-tag mint" id="cmd-palette-title">COMMAND PALETTE // QUICK ACTIONS</span>
+        <span class="mono-tag">ESC TO CLOSE</span>
+      </div>
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Type to jump, switch theme, change pointer, or run pipeline..." autocomplete="off" spellcheck="false" />
+      <div id="cmd-list" class="cmd-list" role="listbox"></div>
+    </div>
+  </div>
 
   <!-- Quick Ping Modal -->
   <div id="ping-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ping-title">
@@ -670,6 +788,20 @@
       </form>
     </div>
   </div>
+
+  <!-- Scroll Telemetry Rail -->
+  <aside id="scroll-rail" class="scroll-rail" aria-label="Section scroll progress">
+    <div class="rail-track"><span id="rail-fill" class="rail-fill"></span></div>
+    <a href="#top" class="rail-dot active" data-rail="top" title="Top" data-cursor="cd:/"></a>
+    <a href="#overview" class="rail-dot" data-rail="overview" title="Overview" data-cursor="cd:/overview"></a>
+    <a href="#pipeline-flow" class="rail-dot" data-rail="pipeline-flow" title="CI/CD Pipeline" data-cursor="ci:flow"></a>
+    <a href="#ask-shell" class="rail-dot" data-rail="ask-shell" title="Ask Shell" data-cursor="sh:ask"></a>
+    <a href="#fit-matcher" class="rail-dot" data-rail="fit-matcher" title="Role Fit" data-cursor="ops:fit"></a>
+    <a href="#skills" class="rail-dot" data-rail="skills" title="Skills" data-cursor="env:skills"></a>
+    <a href="#indonav" class="rail-dot" data-rail="indonav" title="INDONAV" data-cursor="app:indo"></a>
+    <a href="#journey" class="rail-dot" data-rail="journey" title="Experience" data-cursor="git:log"></a>
+    <a href="#catch-me" class="rail-dot" data-rail="catch-me" title="Catch Me" data-cursor="ssh:ping"></a>
+  </aside>
 
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>

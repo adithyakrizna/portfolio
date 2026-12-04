@@ -7,11 +7,16 @@ document.addEventListener('DOMContentLoaded', () => {
   initBootSequence();
   initScrollProgress();
   initMeshCanvas();
+  initUniquePointer();
+  initMagneticElements();
+  initDockMagnification();
+  initScrambleText();
   initTypedRole();
   initHeroWaveform();
   initCareerPipeline();
+  initInfraSandbox();
+  initSkillInspector();
   initAskShell();
-  initIstClock();
   initThemeToggle();
   initSpotlightCards();
   initCardTilt();
@@ -24,37 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initVCardDownload();
   initCopyActions();
   initPingModal();
+  initCommandPalette();
   initScrollReveal();
   initNavHighlight();
 });
 
 /* ---------------------------------------------------------
-   1. Live Kottayam IST Clock
+   1. Multi-Color Theme Switcher (7 Background Themes)
 --------------------------------------------------------- */
-function initIstClock() {
-  const el = document.getElementById('ist-time');
-  if (!el) return;
-  const update = () => {
-    try {
-      const time = new Date().toLocaleTimeString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true
-      });
-      el.textContent = `Kottayam · ${time} IST`;
-    } catch {
-      el.textContent = 'Kottayam, Kerala';
-    }
-  };
-  update();
-  setInterval(update, 15000);
-}
-
-/* ---------------------------------------------------------
-   2. Multi-Color Theme Switcher (Aurora / Cyber / Volt / Pearl)
---------------------------------------------------------- */
-const THEME_NAMES = ['aurora', 'cyber', 'volt', 'pearl'];
+const THEME_NAMES = ['aurora', 'cyber', 'volt', 'crimson', 'matrix', 'sunset', 'pearl'];
 
 function setPortfolioTheme(theme) {
   const valid = THEME_NAMES.includes(theme) ? theme : 'aurora';
@@ -80,6 +63,9 @@ function initThemeToggle() {
         aurora: 'Aurora Indigo',
         cyber: 'Cyber Cyan',
         volt: 'Volt Lime',
+        crimson: 'Crimson Nebula',
+        matrix: 'Emerald Matrix',
+        sunset: 'Solar Sunset',
         pearl: 'Pearl Light'
       };
       showToast(`Theme: ${labels[pick] || pick}`);
@@ -148,6 +134,9 @@ function initProfileLayers() {
         <p>${data.desc}</p>
         <div class="chip-wrap">${data.chips.map((c) => `<span>${c}</span>`).join('')}</div>
       `;
+      display.classList.remove('swap-in');
+      void display.offsetWidth;
+      display.classList.add('swap-in');
     });
   });
 }
@@ -228,6 +217,13 @@ function initRoleMatcher() {
       if (fitPoints) fitPoints.innerHTML = role.points.map((p) => `<li>${p}</li>`).join('');
       if (emailLink) emailLink.href = `mailto:adithyakrishnas2004@gmail.com?subject=${encodeURIComponent(role.subject)}`;
       activePitch = role.pitch;
+
+      const body = document.querySelector('.matcher-body');
+      if (body) {
+        body.classList.remove('swap-in');
+        void body.offsetWidth;
+        body.classList.add('swap-in');
+      }
     });
   });
 
@@ -276,6 +272,7 @@ function initIndoSim() {
   const puck = document.getElementById('indo-puck');
   const trail = document.getElementById('indo-trail');
   const zoneOut = document.getElementById('indo-zone');
+  const headingOut = document.getElementById('indo-heading');
   const coordsOut = document.getElementById('indo-coords');
   const tourBtn = document.getElementById('auto-tour-btn');
   if (!puck || !trail) return;
@@ -284,10 +281,20 @@ function initIndoSim() {
   let prevY = 52;
   let timer = null;
 
+  const calcHeading = (dx, dy) => {
+    if (dx === 0 && dy === 0) return '000° N';
+    const deg = Math.round((Math.atan2(dx, -dy) * 180) / Math.PI);
+    const norm = (deg + 360) % 360;
+    const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    const card = dirs[Math.round(norm / 45) % 8];
+    return `${String(norm).padStart(3, '0')}° ${card}`;
+  };
+
   const moveTo = (name, x, y) => {
     trail.setAttribute('points', `${prevX},${prevY} ${prevX},105 ${x},105 ${x},${y}`);
     puck.setAttribute('transform', `translate(${x}, ${y})`);
     if (zoneOut) zoneOut.textContent = name;
+    if (headingOut) headingOut.textContent = calcHeading(x - prevX, y - prevY);
     if (coordsOut) coordsOut.textContent = `(${x}, ${y})`;
     nodes.forEach((n) => n.classList.toggle('active', n.dataset.name === name));
     prevX = x;
@@ -345,7 +352,14 @@ function initJourneyTabs() {
         t.setAttribute('aria-selected', String(active));
       });
       Object.entries(panels).forEach(([k, el]) => {
-        el?.classList.toggle('hidden', k !== key);
+        if (!el) return;
+        const show = k === key;
+        el.classList.toggle('hidden', !show);
+        if (show) {
+          el.classList.remove('swap-in');
+          void el.offsetWidth;
+          el.classList.add('swap-in');
+        }
       });
     });
   });
@@ -378,6 +392,11 @@ function initVCardDownload() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const btn = document.getElementById('download-vcf-btn');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      window.emitPointerBurst?.(r.left + r.width / 2, r.top + r.height / 2, 16);
+    }
     showToast('Saved Adithyakrishna_S.vcf contact card!');
   };
 
@@ -508,15 +527,18 @@ function initScrollReveal() {
 
 function initNavHighlight() {
   const links = document.querySelectorAll('.nav-link');
+  const railDots = document.querySelectorAll('.rail-dot');
   const sections = document.querySelectorAll('main section[id]');
 
   const onScroll = () => {
-    const pos = window.scrollY + 150;
-    let activeId = '';
+    const pos = window.scrollY + 180;
+    let activeId = 'top';
     sections.forEach((sec) => {
       if (pos >= sec.offsetTop) activeId = sec.id;
     });
+    if (window.scrollY < 160) activeId = 'top';
     links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${activeId}`));
+    railDots.forEach((d) => d.classList.toggle('active', d.dataset.rail === activeId));
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -536,14 +558,17 @@ function initMeshCanvas() {
 
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
-  const mouse = { x: -9999, y: -9999 };
+  const mouse = { x: -9999, y: -9999, down: false, active: false };
+  const ripples = [];
 
-  const count = Math.min(38, Math.max(16, Math.floor((w * h) / 40000)));
+  window.pointerFX = window.pointerFX || { tether: true, trail: true, echo: true };
+
+  const count = Math.min(44, Math.max(20, Math.floor((w * h) / 34000)));
   const nodes = Array.from({ length: count }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.4,
-    vy: (Math.random() - 0.5) * 0.4,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
     r: Math.random() * 1.6 + 1.1
   }));
 
@@ -553,34 +578,104 @@ function initMeshCanvas() {
   });
 
   window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      mouse.active = false;
+      return;
+    }
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    mouse.active = true;
   });
+
+  window.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    mouse.down = true;
+    ripples.push({ x: e.clientX, y: e.clientY, r: 4, speed: 4.2, alpha: 0.55 });
+  });
+
+  window.addEventListener('pointerup', () => {
+    mouse.down = false;
+  });
+
+  window.triggerMeshScan = (x, y) => {
+    ripples.push({ x, y, r: 8, speed: 7.5, alpha: 0.92, scan: true });
+    ripples.push({ x, y, r: 2, speed: 5.2, alpha: 0.65, scan: true });
+    nodes.forEach((n) => {
+      const dx = n.x - x;
+      const dy = n.y - y;
+      const d = Math.hypot(dx, dy);
+      if (d < 260 && d > 0) {
+        n.vx += (dx / d) * 1.25;
+        n.vy += (dy / d) * 1.25;
+      }
+    });
+  };
 
   const render = () => {
     const theme = document.documentElement.getAttribute('data-theme') || 'aurora';
     const paletteMap = {
-      aurora: ['rgba(56, 189, 248, 0.42)', 'rgba(99, 102, 241, 0.14)'],
-      cyber: ['rgba(0, 229, 255, 0.45)', 'rgba(0, 229, 255, 0.12)'],
-      volt: ['rgba(200, 255, 0, 0.42)', 'rgba(200, 255, 0, 0.10)'],
-      pearl: ['rgba(79, 70, 229, 0.35)', 'rgba(79, 70, 229, 0.10)']
+      aurora: ['rgba(56, 189, 248, 0.46)', 'rgba(99, 102, 241, 0.16)', 'rgba(16, 185, 129, 0.55)'],
+      cyber: ['rgba(0, 229, 255, 0.48)', 'rgba(0, 229, 255, 0.14)', 'rgba(245, 158, 11, 0.55)'],
+      volt: ['rgba(200, 255, 0, 0.45)', 'rgba(200, 255, 0, 0.12)', 'rgba(255, 107, 53, 0.55)'],
+      crimson: ['rgba(251, 113, 133, 0.48)', 'rgba(244, 63, 94, 0.15)', 'rgba(168, 85, 247, 0.55)'],
+      matrix: ['rgba(52, 211, 153, 0.48)', 'rgba(16, 185, 129, 0.15)', 'rgba(45, 212, 191, 0.55)'],
+      sunset: ['rgba(251, 191, 36, 0.48)', 'rgba(249, 115, 22, 0.15)', 'rgba(232, 121, 249, 0.55)'],
+      pearl: ['rgba(79, 70, 229, 0.36)', 'rgba(79, 70, 229, 0.12)', 'rgba(5, 150, 105, 0.45)']
     };
-    const [dotColor, lineColor] = paletteMap[theme] || paletteMap.aurora;
+    const [dotColor, lineColor, pulseColor] = paletteMap[theme] || paletteMap.aurora;
 
     ctx.clearRect(0, 0, w, h);
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += rp.speed || 4.2;
+      rp.alpha *= rp.scan ? 0.955 : 0.94;
+      if (rp.alpha < 0.02) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = pulseColor.replace(/[\d.]+\)$/, `${rp.alpha.toFixed(2)})`);
+      ctx.lineWidth = rp.scan ? 2.2 : 1.4;
+      ctx.stroke();
+    }
+
+    const tetherOn = mouse.active && window.pointerFX?.tether !== false && (localStorage.getItem('ak-pointer-mode') || 'devops') !== 'system';
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       a.x += a.vx;
       a.y += a.vy;
+      a.vx *= 0.994;
+      a.vy *= 0.994;
+      if (Math.hypot(a.vx, a.vy) < 0.18) {
+        a.vx += (Math.random() - 0.5) * 0.04;
+        a.vy += (Math.random() - 0.5) * 0.04;
+      }
 
       if (a.x < 0 || a.x > w) a.vx *= -1;
       if (a.y < 0 || a.y > h) a.vy *= -1;
 
       const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (md < 120 && md > 0) {
-        a.x += ((a.x - mouse.x) / md) * 0.6;
-        a.y += ((a.y - mouse.y) / md) * 0.6;
+      if (mouse.active && md < 175 && md > 0) {
+        if (mouse.down) {
+          a.x -= ((a.x - mouse.x) / md) * 1.3;
+          a.y -= ((a.y - mouse.y) / md) * 1.3;
+        } else {
+          a.x += ((a.x - mouse.x) / md) * 0.45;
+          a.y += ((a.y - mouse.y) / md) * 0.45;
+        }
+      }
+
+      if (tetherOn && md < 190) {
+        const strength = (1 - md / 190) * (mouse.down ? 0.85 : 0.48);
+        ctx.beginPath();
+        ctx.moveTo(mouse.x, mouse.y);
+        ctx.lineTo(a.x, a.y);
+        ctx.strokeStyle = pulseColor.replace(/[\d.]+\)$/, `${strength.toFixed(2)})`);
+        ctx.lineWidth = mouse.down ? 1.4 : 1;
+        ctx.stroke();
       }
 
       ctx.beginPath();
@@ -591,7 +686,7 @@ function initMeshCanvas() {
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 145) {
+        if (dist < 150) {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -930,14 +1025,77 @@ function initBootSequence() {
 
 function initScrollProgress() {
   const bar = document.getElementById('scroll-progress');
-  if (!bar) return;
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  const railFill = document.getElementById('rail-fill');
+  const topbar = document.querySelector('.topbar');
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastY = window.scrollY;
+  let vel = 0;
+  let rafRunning = false;
+
+  const scrubTargets = [
+    ...document.querySelectorAll('.hero-layers, .indo-sim, .pipe-board, .infra-sandbox, .shell-card, .matcher-card')
+  ];
+  scrubTargets.forEach((el) => el.setAttribute('data-scroll-scrub', 'true'));
+
+  const updateScrollState = () => {
+    const y = window.scrollY;
+    const max = root.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
+
+    if (bar) bar.style.width = `${pct}%`;
+    if (railFill) railFill.style.height = `${pct}%`;
+    topbar?.classList.toggle('scrolled', y > 24);
+
+    if (!reduced) {
+      root.style.setProperty('--scroll-y', `${y.toFixed(1)}px`);
+      const heroRatio = Math.min(1, Math.max(0, y / Math.max(360, window.innerHeight * 0.72)));
+      root.style.setProperty('--hero-scroll', heroRatio.toFixed(3));
+
+      const vh = window.innerHeight || 800;
+      scrubTargets.forEach((el, idx) => {
+        if (!el.classList.contains('visible')) return;
+        const rect = el.getBoundingClientRect();
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const clamped = Math.max(-1, Math.min(1, centerOffset));
+        const amp = idx % 2 === 0 ? 14 : -10;
+        el.style.setProperty('--scrub-y', `${(clamped * amp).toFixed(2)}px`);
+      });
+    }
   };
-  window.addEventListener('scroll', update, { passive: true });
-  update();
+
+  const decayLoop = () => {
+    vel *= 0.84;
+    if (Math.abs(vel) < 0.02) {
+      vel = 0;
+      root.style.setProperty('--scroll-vel', '0');
+      rafRunning = false;
+      return;
+    }
+    root.style.setProperty('--scroll-vel', vel.toFixed(3));
+    requestAnimationFrame(decayLoop);
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      if (!reduced) {
+        const delta = y - lastY;
+        vel = Math.max(-4.5, Math.min(4.5, vel * 0.5 + delta * 0.09));
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(decayLoop);
+        }
+      }
+      lastY = y;
+      requestAnimationFrame(updateScrollState);
+    },
+    { passive: true }
+  );
+
+  updateScrollState();
 }
 
 function initHeroWaveform() {
@@ -952,6 +1110,9 @@ function initHeroWaveform() {
     aurora: ['#10b981', 'rgba(99, 102, 241, 0.75)'],
     cyber: ['#00e5ff', 'rgba(245, 158, 11, 0.75)'],
     volt: ['#c8ff00', 'rgba(255, 107, 53, 0.8)'],
+    crimson: ['#fb7185', 'rgba(168, 85, 247, 0.8)'],
+    matrix: ['#34d399', 'rgba(45, 212, 191, 0.78)'],
+    sunset: ['#fbbf24', 'rgba(232, 121, 249, 0.78)'],
     pearl: ['#059669', 'rgba(79, 70, 229, 0.7)']
   };
 
@@ -1089,6 +1250,8 @@ function initCareerPipeline() {
           clearInterval(interval);
           runBtn.disabled = false;
           if (timerEl) timerEl.textContent = `${((performance.now() - start) / 1000).toFixed(1)}s`;
+          const nr = nodes[i].getBoundingClientRect();
+          window.emitPointerBurst?.(nr.left + nr.width / 2, nr.top + nr.height / 2, 22);
           showToast('CI/CD Pipeline passed all 5 stages!');
         }
       }, i * 740 + 600));
@@ -1100,18 +1263,19 @@ function initCareerPipeline() {
 
 function initCardTilt() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const card = document.querySelector('.hero-layers');
-  if (!card) return;
+  const cards = document.querySelectorAll('.hero-layers, .hero-main, .skill-tile, .j-card, .catch-item');
+  cards.forEach((card) => {
+    const strength = card.classList.contains('hero-layers') ? 7 : 4.5;
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${(x * strength).toFixed(2)}deg) rotateX(${(-y * strength).toFixed(2)}deg) translateY(-2px)`;
+    });
 
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    card.style.transform = `perspective(800px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
-  });
-
-  card.addEventListener('pointerleave', () => {
-    card.style.transform = '';
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
   });
 }
 
@@ -1129,5 +1293,636 @@ function initButtonRipples() {
       btn.appendChild(span);
       setTimeout(() => span.remove(), 550);
     });
+  });
+}
+
+/* ---------------------------------------------------------
+   16. Unique DevOps Telemetry Pointer & Packet Trail
+--------------------------------------------------------- */
+const POINTER_MODES = ['devops', 'radar', 'container', 'system'];
+const POINTER_LABELS = {
+  devops: 'DevOps',
+  radar: 'Radar',
+  container: 'Container',
+  system: 'System'
+};
+
+function setPointerMode(mode) {
+  const valid = POINTER_MODES.includes(mode) ? mode : 'devops';
+  const ptr = document.getElementById('custom-pointer');
+  const coreEl = document.getElementById('custom-pointer-core');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  localStorage.setItem('ak-pointer-mode', valid);
+
+  if (!ptr || reduced || valid === 'system') {
+    document.body.classList.remove('has-custom-pointer');
+    ptr?.classList.remove('visible');
+    coreEl?.classList.remove('visible');
+    return;
+  }
+
+  ptr.dataset.mode = valid;
+  if (coreEl) coreEl.dataset.mode = valid;
+  document.body.classList.add('has-custom-pointer');
+}
+
+function initUniquePointer() {
+  const ptr = document.getElementById('custom-pointer');
+  const coreEl = document.getElementById('custom-pointer-core');
+  const hud = document.getElementById('cp-hud');
+  const canvas = document.getElementById('pointer-trail-canvas');
+
+  window.pointerFX = {
+    tether: localStorage.getItem('ak-ptr-tether') !== 'false',
+    trail: localStorage.getItem('ak-ptr-trail') !== 'false',
+    echo: localStorage.getItem('ak-ptr-echo') !== 'false'
+  };
+
+  const rawSaved = localStorage.getItem('ak-pointer-mode');
+  const saved = POINTER_MODES.includes(rawSaved) ? rawSaved : 'devops';
+  setPointerMode(saved);
+
+  window.cyclePointerMode = () => {
+    const curr = localStorage.getItem('ak-pointer-mode') || 'devops';
+    const next = POINTER_MODES[(POINTER_MODES.indexOf(curr) + 1) % POINTER_MODES.length];
+    setPointerMode(next);
+    showToast(`DevOps pointer: ${POINTER_LABELS[next] || next}`);
+  };
+
+  if (!ptr || !canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  let tx = window.innerWidth / 2;
+  let ty = window.innerHeight / 2;
+  let rx = tx;
+  let ry = ty;
+  let lastEmitX = -100;
+  let lastEmitY = -100;
+  let chargeTimer = null;
+  let isTouchMode = false;
+  const particles = [];
+  const glyphs = ['0', '1', '>', '_', '#'];
+  const echoTags = ['[200 OK]', '[ACK]', '[SYNC]', '[EXEC]', '[POD:OK]'];
+
+  const getThemeColors = () => {
+    const theme = document.documentElement.getAttribute('data-theme') || 'aurora';
+    const map = {
+      aurora: ['#10b981', '#38bdf8', '#6366f1'],
+      cyber: ['#00e5ff', '#38bdf8', '#f59e0b'],
+      volt: ['#c8ff00', '#84cc16', '#ff6b35'],
+      crimson: ['#fb7185', '#ec4899', '#a855f7'],
+      matrix: ['#34d399', '#14b8a6', '#2dd4bf'],
+      sunset: ['#fbbf24', '#f97316', '#e879f9'],
+      pearl: ['#059669', '#4f46e5', '#0284c7']
+    };
+    return map[theme] || map.aurora;
+  };
+
+  const spawnEcho = (x, y, text) => {
+    if (!window.pointerFX.echo || isTouchMode) return;
+    if ((localStorage.getItem('ak-pointer-mode') || 'devops') === 'system') return;
+    const tag = document.createElement('span');
+    tag.className = 'click-echo';
+    tag.textContent = text || echoTags[Math.floor(Math.random() * echoTags.length)];
+    tag.style.left = `${x}px`;
+    tag.style.top = `${y - 10}px`;
+    document.body.appendChild(tag);
+    setTimeout(() => tag.remove(), 860);
+  };
+
+  const spawnBurst = (x, y, count = 12) => {
+    if (!window.pointerFX.trail || isTouchMode) return;
+    if ((localStorage.getItem('ak-pointer-mode') || 'devops') === 'system') return;
+    const colors = getThemeColors();
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 1.6 + Math.random() * 3.4;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        life: 1,
+        decay: 0.03 + Math.random() * 0.02,
+        r: 2.5 + Math.random() * 2,
+        glyph: i % 3 === 0 ? glyphs[i % glyphs.length] : null,
+        color: colors[i % colors.length]
+      });
+    }
+  };
+
+  window.emitPointerBurst = spawnBurst;
+
+  window.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      isTouchMode = true;
+      document.body.classList.remove('has-custom-pointer');
+      ptr.classList.remove('visible');
+      coreEl?.classList.remove('visible');
+      return;
+    }
+    if (isTouchMode) {
+      isTouchMode = false;
+      setPointerMode(localStorage.getItem('ak-pointer-mode') || 'devops');
+    }
+
+    tx = e.clientX;
+    ty = e.clientY;
+    const mode = localStorage.getItem('ak-pointer-mode') || 'devops';
+    if (mode !== 'system') {
+      ptr.classList.add('visible');
+      if (coreEl) {
+        coreEl.classList.add('visible');
+        coreEl.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      }
+    }
+
+    const dist = Math.hypot(tx - lastEmitX, ty - lastEmitY);
+    if (dist > 14 && mode !== 'system' && window.pointerFX.trail) {
+      const colors = getThemeColors();
+      particles.push({
+        x: tx,
+        y: ty,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: (Math.random() - 0.5) * 0.75,
+        life: 0.82,
+        decay: 0.04,
+        r: 2.3,
+        glyph: Math.random() < 0.3 ? glyphs[Math.floor(Math.random() * glyphs.length)] : null,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+      lastEmitX = tx;
+      lastEmitY = ty;
+    }
+
+    const el = e.target instanceof Element ? e.target : null;
+    const interactive = el?.closest('a, button, label, .indo-node, .p-node, .infra-node, .skills-bento .chip-wrap span, .cmd-item, .rail-dot');
+    const textInput = el?.closest('input[type="text"], input[type="search"], textarea');
+    const card = el?.closest('.glass-card');
+
+    const isHover = Boolean(interactive);
+    const isText = Boolean(textInput);
+    const isCard = Boolean(card && !interactive);
+
+    ptr.classList.toggle('is-hover', isHover);
+    ptr.classList.toggle('is-text', isText);
+    ptr.classList.toggle('is-card', isCard);
+    coreEl?.classList.toggle('is-hover', isHover);
+    coreEl?.classList.toggle('is-text', isText);
+
+    if (hud) {
+      if (isText) {
+        hud.textContent = 'stdin';
+      } else if (interactive) {
+        hud.textContent = interactive.getAttribute('data-cursor') || 'run';
+      } else {
+        hud.textContent = '';
+      }
+    }
+  });
+
+  window.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') return;
+    ptr.classList.add('is-down', 'is-charging');
+    ptr.classList.remove('is-scanned');
+    coreEl?.classList.add('is-down');
+    spawnBurst(e.clientX, e.clientY, 12);
+    const el = e.target instanceof Element ? e.target : null;
+    const label = el?.closest('[data-cursor]')?.getAttribute('data-cursor');
+    spawnEcho(e.clientX, e.clientY, label ? `[${label}]` : null);
+
+    clearTimeout(chargeTimer);
+    chargeTimer = setTimeout(() => {
+      ptr.classList.add('is-scanned');
+      window.triggerMeshScan?.(tx, ty);
+      spawnBurst(tx, ty, 22);
+      spawnEcho(tx, ty, '[SCAN:200 OK]');
+      if (hud) hud.textContent = 'scan:ok';
+    }, 460);
+  });
+
+  window.addEventListener('pointerup', () => {
+    clearTimeout(chargeTimer);
+    ptr.classList.remove('is-down', 'is-charging', 'is-scanned');
+    coreEl?.classList.remove('is-down');
+  });
+
+  document.addEventListener('mouseleave', () => {
+    clearTimeout(chargeTimer);
+    ptr.classList.remove('visible', 'is-down', 'is-charging');
+    coreEl?.classList.remove('visible', 'is-down');
+  });
+
+  const tick = () => {
+    rx += (tx - rx) * 0.28;
+    ry += (ty - ry) * 0.28;
+    ptr.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+
+    if (ctx) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = '600 9px "JetBrains Mono", monospace';
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        if (p.glyph) {
+          ctx.fillText(p.glyph, p.x, p.y);
+        } else {
+          ctx.fillRect(p.x - p.r * 0.5, p.y - p.r * 0.5, p.r, p.r);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(tick);
+  };
+
+  tick();
+}
+
+/* ---------------------------------------------------------
+   17. Magnetic Buttons, Dock Wave & Text Scramble
+--------------------------------------------------------- */
+function initMagneticElements() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.magnetic').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.24;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
+      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+function initDockMagnification() {
+  const dock = document.getElementById('quick-dock');
+  if (!dock || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const items = dock.querySelectorAll('.dock-item');
+  dock.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    items.forEach((item) => {
+      const r = item.getBoundingClientRect();
+      const center = r.left + r.width / 2;
+      const dist = Math.abs(e.clientX - center);
+      const scale = Math.max(1, 1.16 - dist / 240);
+      const lift = (scale - 1) * -28;
+      item.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+    });
+  });
+
+  dock.addEventListener('pointerleave', () => {
+    items.forEach((item) => {
+      item.style.transform = '';
+    });
+  });
+}
+
+function initScrambleText() {
+  const els = document.querySelectorAll('.scramble-text');
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#';
+
+  els.forEach((el) => {
+    const final = el.dataset.scramble || el.textContent || '';
+    let frame = null;
+
+    const run = () => {
+      cancelAnimationFrame(frame);
+      let iter = 0;
+      const step = () => {
+        el.textContent = final
+          .split('')
+          .map((ch, idx) => {
+            if (ch === ' ') return ' ';
+            if (idx < iter) return final[idx];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join('');
+        iter += 0.55;
+        if (iter <= final.length) {
+          frame = requestAnimationFrame(step);
+        } else {
+          el.textContent = final;
+        }
+      };
+      step();
+    };
+
+    el.addEventListener('pointerenter', run);
+    el.addEventListener('click', run);
+  });
+}
+
+/* ---------------------------------------------------------
+   18. Interactive Infrastructure Health & Chaos Sandbox
+--------------------------------------------------------- */
+function initInfraSandbox() {
+  const nodes = document.querySelectorAll('.infra-node');
+  const pingBtn = document.getElementById('infra-ping-btn');
+  const stressBtn = document.getElementById('infra-stress-btn');
+  const labelEl = document.getElementById('infra-cmd-label');
+  const codeEl = document.getElementById('infra-cmd-code');
+  const noteEl = document.getElementById('infra-cmd-note');
+  if (!nodes.length) return;
+
+  const specs = {
+    ec2: {
+      label: 'NODE TELEMETRY // AWS EC2',
+      cmd: '$ aws ec2 describe-instance-status --region ap-south-1 --output table',
+      note: 'Healthy instance running Ubuntu 24.04 LTS behind VPC security groups & IAM role.',
+      normalPct: 34,
+      stressPct: 86,
+      metric: 'CPU'
+    },
+    vpc: {
+      label: 'NODE TELEMETRY // AWS VPC & S3',
+      cmd: '$ aws s3 ls s3://adithya-artifacts-prod --human-readable --summarize',
+      note: 'Private subnet routing & S3 artifact bucket verified with least-privilege IAM policy.',
+      normalPct: 22,
+      stressPct: 74,
+      metric: 'I/O'
+    },
+    linux: {
+      label: 'NODE TELEMETRY // UBUNTU & CRON',
+      cmd: '$ crontab -l && tail -n 20 /var/log/syslog | grep -i "cron"',
+      note: 'Automated Bash backup & health-check cron jobs active across Ubuntu & CentOS hosts.',
+      normalPct: 41,
+      stressPct: 91,
+      metric: 'MEM'
+    },
+    ci: {
+      label: 'NODE TELEMETRY // GITFLOW & CI RUNNER',
+      cmd: '$ git log --oneline --graph -n 5 && gh run list --limit 3',
+      note: 'GitFlow & trunk-based branches wired to foundational GitHub Actions & GitLab CI jobs.',
+      normalPct: 19,
+      stressPct: 82,
+      metric: 'QUEUE'
+    }
+  };
+
+  let stressed = false;
+
+  const selectNode = (key) => {
+    const info = specs[key] || specs.ec2;
+    nodes.forEach((n) => n.classList.toggle('active', n.dataset.node === key));
+    if (labelEl) labelEl.textContent = info.label;
+    if (codeEl) codeEl.textContent = info.cmd;
+    if (noteEl) noteEl.textContent = info.note;
+  };
+
+  nodes.forEach((node) => {
+    node.addEventListener('click', () => {
+      selectNode(node.dataset.node || 'ec2');
+    });
+  });
+
+  pingBtn?.addEventListener('click', () => {
+    nodes.forEach((node, idx) => {
+      const key = node.dataset.node || 'ec2';
+      const info = specs[key];
+      setTimeout(() => {
+        node.classList.remove('pinging');
+        void node.offsetWidth;
+        node.classList.add('pinging');
+        const ms = stressed ? 45 + Math.floor(Math.random() * 65) : 6 + Math.floor(Math.random() * 20);
+        const pct = stressed ? info.stressPct : info.normalPct + Math.floor(Math.random() * 7);
+        const bar = node.querySelector('.infra-bar');
+        const stat = node.querySelector('.infra-stat');
+        if (bar) bar.style.width = `${pct}%`;
+        if (stat) stat.textContent = `${info.metric} ${pct}% · ${ms}ms`;
+      }, idx * 120);
+    });
+    showToast(stressed ? 'Health ping completed (high load detected)' : 'All 4 infra nodes responded healthy!');
+  });
+
+  stressBtn?.addEventListener('click', () => {
+    stressed = !stressed;
+    nodes.forEach((node) => {
+      const key = node.dataset.node || 'ec2';
+      const info = specs[key];
+      node.classList.toggle('stressed', stressed);
+      const pct = stressed ? info.stressPct : info.normalPct;
+      const ms = stressed ? 78 : 14;
+      const bar = node.querySelector('.infra-bar');
+      const stat = node.querySelector('.infra-stat');
+      if (bar) bar.style.width = `${pct}%`;
+      if (stat) stat.textContent = `${info.metric} ${pct}% · ${ms}ms`;
+    });
+    stressBtn.textContent = stressed ? 'Normalize Load' : 'Toggle Load Spike';
+    showToast(stressed ? 'Simulated traffic spike across nodes!' : 'Infrastructure load normalized.');
+  });
+}
+
+/* ---------------------------------------------------------
+   19. Interactive Skill Chip Inspector
+--------------------------------------------------------- */
+function initSkillInspector() {
+  const chips = document.querySelectorAll('#skills-bento .chip-wrap span');
+  const kicker = document.getElementById('si-kicker');
+  const title = document.getElementById('si-title');
+  const cmd = document.getElementById('si-cmd');
+  const copyBtn = document.getElementById('si-copy-btn');
+  const shellBtn = document.getElementById('si-shell-btn');
+  if (!chips.length || !cmd) return;
+
+  const snippets = {
+    'AWS EC2': { cmd: '$ aws ec2 run-instances --image-id ami-0c55b159 --instance-type t3.micro', q: 'aws' },
+    'IAM': { cmd: '$ aws iam list-roles --query "Roles[].RoleName" --output table', q: 'aws' },
+    'S3': { cmd: '$ aws s3 sync ./dist s3://portfolio-assets --acl private', q: 'aws' },
+    'VPC': { cmd: '$ aws ec2 describe-vpcs --query "Vpcs[*].[VpcId,CidrBlock]"', q: 'aws' },
+    'Azure & GCP (Basics)': { cmd: '$ az account show && gcloud config list --format="text"', q: 'aws' },
+    'Ubuntu': { cmd: '$ lsb_release -a && sudo apt update && sudo apt upgrade -y', q: 'linux' },
+    'CentOS': { cmd: '$ cat /etc/redhat-release && systemctl status sshd', q: 'linux' },
+    'SSH': { cmd: '$ ssh -i ~/.ssh/id_ed25519 devops@10.0.1.42 "uptime"', q: 'linux' },
+    'Permissions': { cmd: '$ chmod 750 deploy.sh && chown devops:ops deploy.sh', q: 'linux' },
+    'Networking': { cmd: '$ ss -tulnp && ip addr show && traceroute 8.8.8.8', q: 'linux' },
+    'Shell Scripting': { cmd: '#!/usr/bin/env bash — set -euo pipefail; echo "Automated check OK"', q: 'linux' },
+    'Cron Jobs': { cmd: '0 2 * * * /usr/local/bin/backup-logs.sh >> /var/log/backup.log 2>&1', q: 'linux' },
+    'Log Troubleshooting': { cmd: '$ journalctl -u nginx --since "1 hour ago" | grep -i error', q: 'linux' },
+    'Monitoring': { cmd: '$ top -bn1 | head -n 12 && df -hT', q: 'linux' },
+    'GitFlow': { cmd: '$ git flow feature start telemetry-ui && git push -u origin HEAD', q: 'git' },
+    'Trunk-Based': { cmd: '$ git checkout -b short-lived-fix && git rebase origin/main', q: 'git' },
+    'GitHub Actions': { cmd: 'on: [push] -> jobs: build-and-test -> runs-on: ubuntu-latest', q: 'git' },
+    'GitLab CI (Intro)': { cmd: 'stages: [lint, test, deploy] -> image: alpine:latest', q: 'git' },
+    'Python': { cmd: 'python3 -c "class Service: ...; print(\'OOPS health check ready\')"', q: 'skills' },
+    'OOPS': { cmd: 'Encapsulation, inheritance & modular service classes in Python', q: 'skills' },
+    'MySQL': { cmd: 'SELECT host, status FROM deployments ORDER BY created_at DESC LIMIT 5;', q: 'skills' },
+    'AutoCAD': { cmd: 'CAD schematics & electrical layout drafting for industrial panels', q: 'skills' },
+    'MS Office': { cmd: 'Technical reporting, documentation & engineering spreadsheets', q: 'skills' }
+  };
+
+  let activeQuery = 'skills';
+
+  chips.forEach((chip) => {
+    chip.setAttribute('data-cursor', 'INSPECT');
+    chip.addEventListener('click', () => {
+      const name = chip.textContent.trim();
+      const data = snippets[name] || {
+        cmd: `Strength: "${name}" — applied across Zoople DevOps training, INDONAV, & campus leadership.`,
+        q: 'leadership'
+      };
+      chips.forEach((c) => c.classList.remove('active-chip'));
+      chip.classList.add('active-chip');
+      if (kicker) kicker.textContent = `INSPECTING // ${name.toUpperCase()}`;
+      if (title) title.textContent = name;
+      cmd.textContent = data.cmd;
+      activeQuery = data.q;
+
+      const box = document.getElementById('skill-inspector');
+      if (box) {
+        box.classList.remove('swap-in');
+        void box.offsetWidth;
+        box.classList.add('swap-in');
+      }
+    });
+  });
+
+  copyBtn?.addEventListener('click', () => {
+    copyValue(cmd.textContent || '', 'Skill snippet');
+  });
+
+  shellBtn?.addEventListener('click', () => {
+    const shellSection = document.getElementById('ask-shell');
+    const input = document.getElementById('ask-shell-input');
+    const form = document.getElementById('ask-shell-form');
+    shellSection?.scrollIntoView({ behavior: 'smooth' });
+    if (input && form) {
+      setTimeout(() => {
+        input.value = activeQuery;
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+        input.focus();
+      }, 300);
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   20. Interactive Command Palette (Ctrl+K / Cmd+K)
+--------------------------------------------------------- */
+function initCommandPalette() {
+  const modal = document.getElementById('cmd-palette');
+  const input = document.getElementById('cmd-input');
+  const list = document.getElementById('cmd-list');
+  if (!modal || !input || !list) return;
+
+  const actions = [
+    { name: 'Jump to Interactive Shell', tag: 'SECTION', run: () => document.getElementById('ask-shell')?.scrollIntoView({ behavior: 'smooth' }) },
+    { name: 'Jump to CI/CD Pipeline & Infra Sandbox', tag: 'SECTION', run: () => document.getElementById('pipeline-flow')?.scrollIntoView({ behavior: 'smooth' }) },
+    { name: 'Jump to Skills & Stack Explorer', tag: 'SECTION', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
+    { name: 'Jump to INDONAV Simulator', tag: 'SECTION', run: () => document.getElementById('indonav')?.scrollIntoView({ behavior: 'smooth' }) },
+    { name: 'Jump to Experience & Certifications', tag: 'SECTION', run: () => document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' }) },
+    { name: 'Run 5-Stage CI/CD Pipeline', tag: 'ACTION', run: () => { document.getElementById('pipeline-flow')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('run-pipe-btn')?.click(); } },
+    { name: 'Start INDONAV Auto-Walk Simulation', tag: 'ACTION', run: () => { document.getElementById('indonav')?.scrollIntoView({ behavior: 'smooth' }); document.getElementById('auto-tour-btn')?.click(); } },
+    { name: 'Cycle DevOps Pointer (DevOps / Radar / Container / System)', tag: 'POINTER', run: () => window.cyclePointerMode?.() },
+    { name: 'Theme: Aurora Indigo', tag: 'THEME', run: () => setPortfolioTheme('aurora') },
+    { name: 'Theme: Cyber Cyan', tag: 'THEME', run: () => setPortfolioTheme('cyber') },
+    { name: 'Theme: Volt Lime', tag: 'THEME', run: () => setPortfolioTheme('volt') },
+    { name: 'Theme: Crimson Nebula', tag: 'THEME', run: () => setPortfolioTheme('crimson') },
+    { name: 'Theme: Emerald Matrix', tag: 'THEME', run: () => setPortfolioTheme('matrix') },
+    { name: 'Theme: Solar Sunset', tag: 'THEME', run: () => setPortfolioTheme('sunset') },
+    { name: 'Theme: Pearl Light', tag: 'THEME', run: () => setPortfolioTheme('pearl') },
+    { name: 'Download Contact vCard (.vcf)', tag: 'CONTACT', run: () => document.getElementById('download-vcf-btn')?.click() },
+    { name: 'Copy Email (adithyakrishnas2004@gmail.com)', tag: 'CONTACT', run: () => copyValue('adithyakrishnas2004@gmail.com', 'Email') },
+    { name: 'Open Quick Ping Message Modal', tag: 'CONTACT', run: () => document.getElementById('open-ping-modal')?.click() }
+  ];
+
+  let filtered = actions;
+  let selectedIdx = 0;
+
+  const renderList = () => {
+    list.innerHTML = '';
+    if (!filtered.length) {
+      list.innerHTML = '<div class="sh-muted" style="padding:0.6rem">No matching commands.</div>';
+      return;
+    }
+    filtered.forEach((act, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `cmd-item${idx === selectedIdx ? ' selected' : ''}`;
+      btn.innerHTML = `<span>${act.name}</span><small>${act.tag}</small>`;
+      btn.addEventListener('click', () => {
+        close();
+        act.run();
+      });
+      list.appendChild(btn);
+    });
+  };
+
+  const open = () => {
+    modal.classList.remove('hidden');
+    input.value = '';
+    filtered = actions;
+    selectedIdx = 0;
+    renderList();
+    setTimeout(() => input.focus(), 30);
+  };
+
+  const close = () => modal.classList.add('hidden');
+
+  ['open-palette-btn', 'hero-palette-btn', 'dock-palette-btn'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', open);
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.dataset.closePalette === 'true') close();
+  });
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    filtered = actions.filter((a) => a.name.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q));
+    selectedIdx = 0;
+    renderList();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && filtered.length) {
+      e.preventDefault();
+      selectedIdx = (selectedIdx + 1) % filtered.length;
+      renderList();
+    } else if (e.key === 'ArrowUp' && filtered.length) {
+      e.preventDefault();
+      selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length;
+      renderList();
+    } else if (e.key === 'Enter' && filtered[selectedIdx]) {
+      e.preventDefault();
+      const target = filtered[selectedIdx];
+      close();
+      target.run();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (modal.classList.contains('hidden')) open();
+      else close();
+    } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      close();
+    }
   });
 }
